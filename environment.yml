@@ -1,0 +1,11 @@
+name: final_project_env
+channels:
+ - conda-forge
+dependencies:
+ - python=3.13
+ - pip
+ - libblas=*=*openblas # avoids kernel crashes on Windows
+ - pandas=2.2
+ - matplotlib=3.10
+ - seaborn=0.13
+ - ipykernel
