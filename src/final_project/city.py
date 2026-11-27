@@ -28,5 +28,25 @@ class City:
         for place in self.places:
             self.hosts.append(Host(place.host_id,place,self))
 
+    def approve_bids(self, bids):
+        """Keeps the best bids: each buyer buys at most one place, each place is sold once."""
+        if len(bids) == 0:
+            return []
+
+        df = pd.DataFrame(bids)
+        # most competitive bids first (stable sort: ties keep their order)
+        df = df.sort_values('spread', ascending=False, kind='stable')
+
+        buyers_used = set()
+        places_used = set()
+        approved = []
+        for bid in df.to_dict('records'):
+            if bid['buyer_id'] not in buyers_used and bid['place_id'] not in places_used:
+                approved.append(bid)
+                buyers_used.add(bid['buyer_id'])
+                places_used.add(bid['place_id'])
+        return approved
+            
+
    
 
