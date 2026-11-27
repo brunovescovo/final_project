@@ -46,6 +46,25 @@ class City:
                 buyers_used.add(bid['buyer_id'])
                 places_used.add(bid['place_id'])
         return approved
+
+    def execute_transactions(self, transactions):
+        """Moves money and ownership for every approved transaction."""
+        for t in transactions:
+            buyer = self.hosts[t['buyer_id']]
+            seller = self.hosts[t['seller_id']]
+            place = self.places[t['place_id']]
+
+            # money: the buyer pays the bid price to the seller
+            buyer.profits = buyer.profits - t['bid_price']
+            seller.profits = seller.profits + t['bid_price']
+
+            # ownership
+            seller.assets.remove(place.place_id)
+            buyer.assets.add(place.place_id)
+            place.host_id = buyer.host_id
+
+            # price history
+            place.price[self.step] = t['bid_price']
             
 
    
