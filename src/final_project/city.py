@@ -65,6 +65,26 @@ class City:
 
             # price history
             place.price[self.step] = t['bid_price']
+
+    def clear_market(self):
+        """Collects all bids, approves them and executes the approved ones."""
+        bids = []
+        for host in self.hosts:
+            bids = bids + host.make_bids()
+
+        transactions = self.approve_bids(bids)
+        if len(transactions) > 0:
+            self.execute_transactions(transactions)
+        return transactions
+
+    def iterate(self):
+        """Advances the simulation by one month."""
+        self.step = self.step + 1
+        for place in self.places:
+            place.update_occupancy()
+        for host in self.hosts:
+            host.update_profits()
+        return self.clear_market()
             
 
    
